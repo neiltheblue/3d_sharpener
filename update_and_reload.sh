@@ -4,7 +4,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
-EXT_ID="3d_sharpener"
+EXT_ID="sharpener_3d"
 ZIP_NAME="${EXT_ID}.zip"
 BLENDER_CMD="${BLENDER_BIN:-blender}"
 
