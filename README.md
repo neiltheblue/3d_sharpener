@@ -4,7 +4,7 @@ A Blender 4.0+ add-on and 4.2+ extension for physically sharpening soft AI-gener
 
 ## Features (View3D > Sidebar (N) > 3D Sharpener)
 
-- **Scene & File:** Quick scene reset, STL import with bounds-centered origin and cavity shading, figure framing, and default settings reset.
+- **Scene & File:** Quick scene reset, STL import & binary STL export with bounds-centered origin and cavity shading, figure framing, and default settings reset.
 - **1. Sharpen Edges:**
   - **3D Unsharp Mask:** Enhances armor plate bevels, panel lines, and surface relief relative to a multi-pass smoothed surface.
   - **Crease & Ridge Pinch:** Detects edges above a configurable angle threshold, accentuates ridges/valleys, and pinches surrounding vertices into crisp corners (with Edit Mode edge preview).

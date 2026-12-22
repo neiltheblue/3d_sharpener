@@ -1,7 +1,7 @@
 bl_info = {
     "name": "3D Sharpener",
     "author": "neiltheblue",
-    "version": (1, 0, 1),
+    "version": (1, 1, 0),
     "blender": (4, 0, 0),
     "location": "View3D > Sidebar (N) > 3D Sharpener",
     "description": "True physical edge sharpening & plate smoothing for AI-generated STL figures",

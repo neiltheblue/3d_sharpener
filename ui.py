@@ -34,6 +34,11 @@ class AI3D_PT_ArmorSharpenerPanel(bpy.types.Panel):
             text="Working..." if working else "Load STL",
             icon='IMPORT',
         )
+        row_file.operator(
+            "export_mesh.ai3d_export_stl",
+            text="Working..." if working else "Export STL",
+            icon='EXPORT',
+        )
 
         row_view = box_scene.row(align=True)
         row_view.operator("view3d.ai3d_zoom_to_figure", icon='VIEWZOOM')

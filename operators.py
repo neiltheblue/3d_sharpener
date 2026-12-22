@@ -1,7 +1,7 @@
 import math
 import bpy
 from bpy.props import StringProperty
-from bpy_extras.io_utils import ImportHelper
+from bpy_extras.io_utils import ExportHelper, ImportHelper
 
 from .geometry import (
     run_curvature_pinch,
@@ -292,9 +292,75 @@ class AI3D_OT_SelectSharpArmorEdges(bpy.types.Operator):
             settings.is_working = False
             settings.status_msg = ""
 
+class AI3D_OT_ExportSTL(bpy.types.Operator, ExportHelper):
+    bl_idname = "export_mesh.ai3d_export_stl"
+    bl_label = "Export STL"
+    bl_description = "Export the active sharpened mesh as a binary STL file"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    filename_ext = ".stl"
+    filter_glob: StringProperty(default="*.stl;*.STL", options={'HIDDEN'})
+
+    @classmethod
+    def poll(cls, context):
+        obj = context.active_object
+        return (
+            obj is not None
+            and obj.type == 'MESH'
+            and not context.scene.ai3d_sharpen_settings.is_working
+        )
+
+    def invoke(self, context, event):
+        obj = context.active_object
+        if obj:
+            safe_name = "".join(c if c.isalnum() or c in ("_", "-", ".") else "_" for c in obj.name)
+            self.filepath = f"{safe_name}.stl"
+        return super().invoke(context, event)
+
+    def execute(self, context):
+        obj = context.active_object
+        settings = context.scene.ai3d_sharpen_settings
+        wm = context.window_manager
+
+        settings.is_working = True
+        wm.progress_begin(0.0, 1.0)
+
+        try:
+            update_ui_progress(context, wm, f"Preparing '{obj.name}' for STL export...", 0.30)
+            if obj.mode != 'OBJECT':
+                bpy.ops.object.mode_set(mode='OBJECT')
+
+            ensure_single_user_and_apply_scale(obj)
+
+            bpy.ops.object.select_all(action='DESELECT')
+            obj.select_set(True)
+            context.view_layer.objects.active = obj
+
+            update_ui_progress(context, wm, "Writing STL file...", 0.70)
+            if hasattr(bpy.ops.wm, "stl_export"):
+                bpy.ops.wm.stl_export(
+                    filepath=self.filepath,
+                    export_selected_objects=True,
+                    ascii_format=False,
+                )
+            else:
+                bpy.ops.export_mesh.stl(
+                    filepath=self.filepath,
+                    use_selection=True,
+                    ascii=False,
+                )
+
+            self.report({'INFO'}, f"Exported STL to '{self.filepath}'")
+            return {'FINISHED'}
+        finally:
+            wm.progress_end()
+            settings.is_working = False
+            settings.status_msg = ""
+
 classes = (
     AI3D_OT_DeleteScene,
     AI3D_OT_LoadSTL,
+    AI3D_OT_ExportSTL,
     AI3D_OT_SharpenArmorEdges,
     AI3D_OT_SmoothLargePlates,
     AI3D_OT_ZoomToFigure,
