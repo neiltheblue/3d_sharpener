@@ -1,0 +1,20 @@
+schema_version = "1.0.0"
+
+id = "3d_sharpener"
+version = "1.0.0"
+name = "3D Sharpener"
+tagline = "Physical edge sharpening & plate smoothing for AI STL figures"
+maintainer = "neiltheblue"
+type = "add-on"
+website = "https://github.com"
+
+tags = ["Mesh", "Import-Export"]
+
+blender_version_min = "4.2.0"
+
+license = [
+  "SPDX:GPL-3.0-or-later",
+]
+
+[permissions]
+files = "Import STL files from disk"
